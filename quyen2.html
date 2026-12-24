@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>Quyển 2: 300 từ giao tiếp</title>
+<meta name="claude:search" content="App học tiếng Trung cho người Việt mới bắt đầu, đủ 300 từ HSK 1 bản mới. Mỗi buổi khoảng 10 phút gồm ôn từ cũ, 5 từ mới, nghe, xếp câu và tập viết từng nét, có phát âm và âm Hán Việt. Giao diện trắng và xanh cobalt như gốm men lam, có chữ lớn trong ô luyện viết. Kiểu flashcard ôn ngắt quãng, giống Anki hoặc Duolingo.">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#17389c">
+<!--pwa-->
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vô Thanh">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<!--/pwa-->
+<link rel="stylesheet" href="style.css">
+<style>#tabs{grid-template-columns:repeat(5,1fr)}</style>
+</head>
+<body>
+<main id="view" tabindex="-1"><p class="boot">Đang mở bài học…</p></main>
+<nav id="tabs" aria-label="Mục chính">
+  <a href="#hom-nay" data-t="hom-nay">Hôm nay</a>
+  <a href="#bai-hoc" data-t="bai-hoc">Bài học</a>
+  <a href="#tra-tu" data-t="tra-tu">Tra từ</a>
+  <a href="#cai-dat" data-t="cai-dat">Cài đặt</a>
+  <a href="./" class="quyen1">Quyển 1</a>
+</nav>
+<div id="pop" role="status" hidden></div>
+<div id="sheet" role="dialog" aria-modal="true" aria-label="Chi tiết từ" hidden></div>
+<audio id="au" preload="auto"></audio>
+<script src="hanzi-writer.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
