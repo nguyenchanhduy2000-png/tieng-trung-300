@@ -38,6 +38,8 @@ const load=k=>packs[k]||(packs[k]=fetch('audio/'+k+'.json').then(r=>{if(!r.ok)th
     urls[id]=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}
 }).catch(()=>{delete packs[k];throw 0}));
 const pack=id=>id[0]==='p'?'p':'l'+id.slice(1).split('-')[0];
+// iPhone chỉ cho phát tiếng khi lần phát đầu tiên nằm ngay trong cú chạm, mà tiếng thật còn đang tải: phát trước một mẩu im lặng để mở khóa
+const moKhoa=()=>{if(!au.src){au.src='data:audio/mpeg;base64,SUQzBAAAAAAAI1RTU0UAAAAPAAADTGF2ZjYwLjE2LjEwMAAAAAAAAAAAAAAA//NExAAAAANIAAAAAExBTUUzLjEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExFMAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVTEFNRTMu//NExKYAAANIAAAAADEwMFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV//NExKwAAANIAAAAAFVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVVV';const p=au.play();p&&p.catch(()=>{})}removeEventListener('click',moKhoa,true)};addEventListener('click',moKhoa,true);
 let turn=0, onBtn=null;
 const quiet=()=>{turn++;au.pause();onBtn&&onBtn.classList.remove('on');onBtn=null};
 const play=(id,rate=1,btn)=>new Promise(res=>{

@@ -21,10 +21,14 @@
 <div id="pop" role="status" hidden></div>
 <div id="sheet" role="dialog" aria-modal="true" hidden></div>
 <audio id="au" preload="auto"></audio>
+<script>/* mở mãi không lên thì chỉ đường, không để màn hình đứng im */
+setTimeout(function(){var b=document.querySelector(".boot");if(!b)return;b.innerHTML="App chưa mở được trên máy này.<br><br><button id=\"cuu\" style=\"padding:14px 22px;border:1px solid;border-radius:10px\">Tải lại phần khung</button><br><br>Vẫn vậy thì cập nhật trình duyệt, hoặc mở bằng Chrome hay Safari bản mới. Tiến độ không mất.";document.getElementById("cuu").onclick=function(){var go=function(){location.reload()};if(!window.caches)return go();caches.keys().then(function(k){return Promise.all(k.filter(function(n){return /-core-/.test(n)}).map(function(n){return caches.delete(n)}))}).then(go,go)}},9000)</script>
 <noscript>App cần JavaScript để chạy.</noscript>
 <script src="q1.js"></script>
 <script src="plan.js"></script>
-<script src="hanzi-writer.min.js"></script>
+<script src="chu.js"></script>
+<script src="ve2.js"></script>
+<script src="giai.js"></script><script src="bien.js"></script>
 <script src="app2.js"></script>
 </body>
 </html>
